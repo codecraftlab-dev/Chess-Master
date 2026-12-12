@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Chess Master</title>
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/4/42/Chess_klt45.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Mode selection screen -->
+      <div id="modeScreen" class="mode-screen">
+        <div class="welcome-image">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Chess_klt45.svg" alt="Chess King" />
+        </div>
+        <h1>Welcome to Chess Master</h1>
+        <p>Challenge a friend locally or test your skills against the AI.</p>
+        <div class="mode-buttons">
+          <button type="button" id="vsFriendBtn" class="mode-btn">
+            <span class="mode-icon">👥</span>
+            Play vs Friend
+          </button>
+          <button type="button" id="vsAiBtn" class="mode-btn">
+            <span class="mode-icon">🤖</span>
+            Play vs AI
+          </button>
+        </div>
+      </div>
+
+      <!-- Game screen -->
+      <div id="gameScreen" class="game-screen hidden">
+        <!-- Top player info -->
+        <div class="player-info top-player">
+          <img src="https://api.dicebear.com/7.x/bottts/svg?seed=AI" alt="Avatar" class="avatar" id="topAvatar">
+          <div class="player-details">
+            <span class="player-name" id="topName">Opponent (Black)</span>
+            <span class="mode-badge" id="modeBadge">Vs AI</span>
+          </div>
+        </div>
+
+        <main class="game-container">
+          <div id="board" class="board"></div>
+          <div class="promotion-overlay hidden" id="promotionOverlay">
+            <div class="promotion-box">
+              <p>Promote pawn to:</p>
+              <div class="promotion-pieces" id="promotionPieces"></div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Bottom player info -->
+        <div class="player-info bottom-player">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Player" alt="Avatar" class="avatar" id="bottomAvatar">
+          <div class="player-details">
+            <span class="player-name">You (White)</span>
+            <span class="turn-label" id="turnLabel">Your turn</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" id="newGameBtn" class="btn">New Game</button>
+          <button type="button" id="changeModeBtn" class="btn btn-ghost">Menu</button>
+        </div>
+
+        <div id="gameOverOverlay" class="game-over-overlay hidden">
+          <div class="game-over-box">
+            <h2 id="gameOverTitle">Checkmate!</h2>
+            <p id="gameOverMessage"></p>
+            <button type="button" id="playAgainBtn" class="btn">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
